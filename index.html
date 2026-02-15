@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Laddu 💗</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#ff4d6d,#ff758c);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.page{
+  display:none;
+  width:92%;
+  max-width:450px;
+  background:rgba(255,255,255,0.2);
+  padding:25px;
+  border-radius:20px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.active{display:block;}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  margin-top:15px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  margin-top:10px;
+  text-align:center;
+}
+
+img, video{
+  width:100%;
+  max-width:250px;
+  margin:10px auto;
+  border-radius:10px;
+  display:block;
+}
+
+/* MEMORY */
+.memory-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+
+.memory-card{
+  width:60px;
+  height:60px;
+  background:white;
+  color:#ff4d6d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:10px;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* HEART TAP */
+#gameArea{
+  position:relative;
+  width:100%;
+  height:200px;
+  background:rgba(255,255,255,0.2);
+  border-radius:15px;
+  margin-top:15px;
+}
+
+#movingHeart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* FINAL */
+.gold{
+  background:linear-gradient(135deg,#ffd700,#ffb347,#ff758c);
+}
+
+.pulse{
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+/* Background Glow */
+@keyframes goldGlow {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.gold {
+  background:linear-gradient(135deg,#ffd700,#ffb347,#ff758c);
+  background-size:300% 300%;
+  animation:goldGlow 6s ease infinite;
+}
+
+/* Heartbeat effect */
+@keyframes heartbeat {
+  0% { transform:scale(1); }
+  25% { transform:scale(1.05); }
+  40% { transform:scale(1); }
+  60% { transform:scale(1.05); }
+  100% { transform:scale(1); }
+}
+
+.heartbeat {
+  animation:heartbeat 2s infinite;
+}
+
+/* Fade in text */
+.fadeIn {
+  opacity:0;
+  transition:opacity 2s ease;
+}
+.fadeIn.show {
+  opacity:1;
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div id="page0" class="page active">
+  <h2>Enter Secret Word 💗</h2>
+  <input type="password" id="passwordInput">
+  <button onclick="unlock()">Unlock</button>
+  <div id="countdown"></div>
+</div>
+
+<!-- INTRO -->
+<div id="page1" class="page">
+  <h2>Hey Laddu 💗</h2>
+  <p>This little story is about us. About choosing each other again and again.</p>
+  <button onclick="showPage(2)">Start</button>
+</div>
+
+<!-- MEMORY GAME -->
+<div id="page2" class="page">
+  <h2>Match The Hearts 💘</h2>
+  <div class="memory-grid" id="memoryBoard"></div>
+  <p>Matches: <span id="matchCount">0</span>/3</p>
+</div>
+
+<!-- HEART TAP GAME -->
+<div id="page3" class="page">
+  <h2>Catch My Heart ❤️</h2>
+  <div id="gameArea">
+    <div id="movingHeart" style="left:20px;top:20px;">❤️</div>
+  </div>
+  <p>Score: <span id="score">0</span>/5</p>
+</div>
+<!-- FOREVER GAME -->
+<div id="page4" class="page">
+  <h2>What Are We? 💗</h2>
+  <p>Choose wisely… 😌</p>
+
+  <button onclick="wrongChoice()">💔 Just Friends</button><br><br>
+  <button onclick="wrongChoice()">💛 Timepass</button><br><br>
+  <button onclick="wrongChoice()">❤️ Something Serious</button><br><br>
+  <button onclick="correctChoice()">💍 Forever</button>
+
+  <p id="foreverMessage" style="margin-top:20px;"></p>
+</div>
+<!-- QUIZ -->
+<div id="page5" class="page">
+  <h2>Who Loves More?</h2>
+  <button onclick="quiz()">You 😌</button>
+  <button onclick="quiz()">Me 💗</button>
+  <p id="quizResult"></p>
+</div>
+
+<!-- BUBU PHOTOS -->
+<div id="page6" class="page">
+  <h2>We as BubuDudu🐼🐻</h2>
+  <img src="bubu1.jpg">
+  <img src="bubu2.jpg">
+  <img src="bubu3.jpg">
+  <button onclick="showPage(3)">Next</button>
+</div>
+
+<!-- YOUR PHOTOS -->
+<div id="page7" class="page">
+  <h2>Our Moments 📸</h2>
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+  <button onclick="showPage(4)">Next</button>
+</div>
+
+<!-- VIDEO PAGE -->
+<div id="page8" class="page">
+  <h2>Our Video 🎥</h2>
+  <video controls>
+    <source src="ourvideo.mp4" type="video/mp4">
+  </video>
+  <button onclick="showPage(9)">Next</button>
+</div>
+
+<!-- ROMANTIC LETTER -->
+<div id="page9" class="page">
+  <h2>About Us 💌</h2>
+  <p>
+  We are not perfect. We both feel deeply, react deeply, and care deeply.
+  But what I love most is that no matter what happens,
+  we come back to each other.
+  </p>
+  <p>
+  You are safe with me. Not because I say it,
+  but because I choose you — every day.
+  </p>
+  <button onclick="showPage(10)">Next</button>
+</div>
+
+<!-- PROPOSAL -->
+<div id="page10" class="page">
+  <h2 id="finalText">Will You Keep Choosing Us?</h2>
+  <button onclick="celebrate()">YES 💗</button>
+  <button onclick="celebrate()">YES 💜</button>
+</div>
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<!-- MARRIED MODE -->
+<div id="page11" class="page">
+  <h2>💍 Married Mode Unlocked 💍</h2>
+  <p>
+    You just activated lifetime subscription.  
+    No cancellation policy.  
+    Unlimited hugs.  
+    Free emotional support.  
+    Bonus kisses included.
+  </p>
+  <h3>Mrs. Laddu 💗</h3>
+</div>
+<script>
+
+/* PAGE CONTROL */
+function showPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+}
+
+/* PASSWORD */
+function unlock(){
+  let input = document.getElementById("passwordInput").value.toLowerCase();
+
+  if(input === "laddu"){
+
+    let music = document.getElementById("bgMusic");
+    if(music){
+      music.volume = 0.6;
+      music.play().catch(()=>{});
+    }
+
+    let count = 3;
+    let cd = document.getElementById("countdown");
+    cd.innerText = count;
+
+    let timer = setInterval(()=>{
+      count--;
+      cd.innerText = count;
+      if(count <= 0){
+        clearInterval(timer);
+        showPage(1);
+      }
+    },1000);
+  }
+}
+/* MEMORY GAME */
+let icons=["❤️","❤️","💖","💖","💘","💘"];
+let first=null,second=null,matches=0;
+
+function initMemory(){
+  let board=document.getElementById("memoryBoard");
+  board.innerHTML="";
+  icons.sort(()=>Math.random()-0.5);
+  matches=0;
+  document.getElementById("matchCount").innerText="0";
+
+  icons.forEach(icon=>{
+    let card=document.createElement("div");
+    card.className="memory-card";
+    card.innerText="?";
+    card.onclick=function(){
+      if(card.innerText!=="?"||second) return;
+      card.innerText=icon;
+      if(!first){first=card;return;}
+      second=card;
+      if(first.innerText===second.innerText){
+        matches++;
+        document.getElementById("matchCount").innerText=matches;
+        first=null;second=null;
+        if(matches===3) setTimeout(()=>showPage(6),800);
+      }else{
+        setTimeout(()=>{
+          first.innerText="?";
+          second.innerText="?";
+          first=null;second=null;
+        },800);
+      }
+    };
+    board.appendChild(card);
+  });
+}
+document.getElementById("page2").addEventListener("click",initMemory,{once:true});
+
+/* HEART TAP GAME */
+let score=0;
+let heart=document.getElementById("movingHeart");
+heart.onclick=function(){
+  score++;
+  document.getElementById("score").innerText=score;
+  heart.style.left=Math.random()*200+"px";
+  heart.style.top=Math.random()*150+"px";
+  if(score>=5) setTimeout(()=>showPage(7),500);
+};
+
+/* RAPID TAP */
+let tapCount=0;
+document.getElementById("tapHeart").onclick=function(){
+  tapCount++;
+  document.getElementById("tapCount").innerText=tapCount;
+  if(tapCount>=10) setTimeout(()=>showPage(8),500);
+};
+
+/* QUIZ */
+function quiz(){
+  document.getElementById("quizResult").innerText="Correct answer: Both of us 💗";
+  setTimeout(()=>showPage(6),1500);
+}
+function wrongChoice(){
+  const msg = document.getElementById("foreverMessage");
+  msg.innerText = "Hmm… try again 😏";
+}
+
+function correctChoice(){
+  const msg = document.getElementById("foreverMessage");
+  msg.innerText = "Exactly. Always Forever 💗";
+
+  setTimeout(function(){
+    showPage(8);
+  },1500);
+}
+/* FINAL */
+function celebrate(){
+
+  let page = document.getElementById("page10");
+  let text = document.getElementById("finalText");
+
+  page.classList.add("gold");
+  page.classList.add("heartbeat");
+
+  text.innerText="";
+  text.classList.add("pulse");
+
+  // Typewriter effect
+  let message = "WE SAID YES 💗";
+  let i = 0;
+
+  let typing = setInterval(function(){
+    text.innerText += message[i];
+    i++;
+    if(i >= message.length){
+      clearInterval(typing);
+    }
+  },100);
+
+  // Confetti burst (safe)
+  for(let i=0;i<50;i++){
+    let confetti = document.createElement("div");
+    confetti.innerHTML = ["🎉","✨","💖","🌸"][Math.floor(Math.random()*4)];
+    confetti.style.position="fixed";
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.top=(-Math.random()*200)+"px";
+    confetti.style.fontSize=(15+Math.random()*20)+"px";
+    let duration = 2000 + Math.random()*2000;
+    confetti.style.transition="transform "+duration+"ms linear";
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>{
+      confetti.style.transform="translateY(120vh)";
+    },50);
+
+    setTimeout(()=>{
+      confetti.remove();
+    },duration+500);
+  }
+
+  // Romantic delayed message
+  let loveMsg = document.createElement("p");
+  loveMsg.innerText = "No matter what happens… I will always choose us.";
+  loveMsg.className = "fadeIn";
+  loveMsg.style.marginTop = "20px";
+  page.appendChild(loveMsg);
+
+  setTimeout(()=>{
+    loveMsg.classList.add("show");
+  },2000);
+
+  // 🔥 Married Mode unlock logic
+  let tapCount = 0;
+
+  page.onclick = function(){
+    tapCount++;
+    if(tapCount >= 5){
+      showPage(11);
+    }
+  };
+
+}
+</script>
+
+</body>
+</html>
